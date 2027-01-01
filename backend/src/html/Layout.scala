@@ -56,15 +56,18 @@ object Layout:
     """(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();"""
   )
 
+  // goatherd.js replaces GoatCounter's count.js. Its engagement events are
+  // off: it measures the page that was loaded, and the package drawer changes
+  // pages with pushState, so they would all count for the first one.
   private val goatcounter: Frag = frag(
     script(
       raw(
-        "window.goatcounter = { path: function (p) { return location.host + p; } };"
+        "window.goatcounter = { path: function (p) { return location.host + p; }, no_engagement: true };"
       )
     ),
     script(
       attr("data-goatcounter") := "https://wisdom.softinio.com/count",
-      src := "https://wisdom.softinio.com/count.js",
+      src := "https://wisdom.softinio.com/goatherd.js",
       attr("async").empty
     )
   )

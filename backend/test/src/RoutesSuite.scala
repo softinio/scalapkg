@@ -232,18 +232,22 @@ class RoutesSuite extends CatsEffectSuite {
       assertEquals((past, zero), (Status.NotFound, Status.NotFound))
   }
 
-  test("pages load GoatCounter, settings before count.js") {
+  test("pages load GoatCounter, settings before goatherd.js") {
     get(uri"/about").map { (_, body, _) =>
       val settings = body.indexOf("window.goatcounter")
-      val counter = body.indexOf("https://wisdom.softinio.com/count.js")
+      val counter = body.indexOf("https://wisdom.softinio.com/goatherd.js")
       assert(settings >= 0, "the path-prefix settings must be on the page")
-      assert(counter >= 0, "count.js must be on the page")
+      assert(counter >= 0, "goatherd.js must be on the page")
       assert(
         settings < counter,
-        "settings must run before count.js reads window.goatcounter"
+        "settings must run before goatherd.js reads window.goatcounter"
       )
       assert(
         body.contains("data-goatcounter=\"https://wisdom.softinio.com/count\"")
+      )
+      assert(
+        body.contains("no_engagement: true"),
+        "the drawer's pushState pages would credit events to the first page"
       )
     }
   }
